@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joyanto Kumar Roy | Agricultural Engineer & Tech Innovator</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Manrope:wght@600;700;800&family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#879691',
+                        'primary-dark': '#5f6d69',
+                        'primary-light': '#b3c1bc',
+                        'agri-green': '#34d399',
+                        darkbg: '#0a0d0c',
+                        darkcard: 'rgba(18, 24, 22, 0.7)',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Plus Jakarta Sans', 'sans-serif'],
+                        heading: ['Manrope', 'sans-serif'],
+                        dm: ['DM Sans', 'sans-serif'],
+                        lora: ['Lora', 'serif'],
+                        playfair: ['Playfair Display', 'serif'],
+                        jakarta: ['Plus Jakarta Sans', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif'],
+                        space: ['Space Grotesk', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 4s infinite alternate',
+                        'spin-slow': 'spin 12s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        pulseGlow: {
+                            '0%': { opacity: 0.3, transform: 'scale(1)' },
+                            '100%': { opacity: 0.6, transform: 'scale(1.08)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0d0c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #879691;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b3c1bc;
+        }
+
+        /* Glassmorphism Classes */
+        .glass-panel {
+            background: rgba(20, 28, 25, 0.55);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(135, 150, 145, 0.18);
+        }
+
+        .glass-nav {
+            background: rgba(10, 13, 12, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(135, 150, 145, 0.15);
+        }
+
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(135, 150, 145, 0.03) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(135, 150, 145, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(135, 150, 145, 0.4);
+            box-shadow: 0 12px 40px 0 rgba(135, 150, 145, 0.15);
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #ffffff 0%, #879691 50%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-text-accent {
+            background: linear-gradient(135deg, #879691 0%, #b3c1bc 50%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Project Image Frame Smooth Hover Scroll Effect */
+        .project-img-frame {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .project-img-frame img {
+            width: 100%;
+            height: auto;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: transform 4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .project-card:hover .project-img-frame img {
+            transform: translateY(calc(-100% + 280px));
+        }
+
+        /* Dynamic Typing Cursor */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s infinite;
+            color: #879691;
+            font-weight: bold;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Background Ambient Glows */
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Scroll Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-darkbg text-gray-200 font-sans antialiased overflow-x-hidden selection:bg-primary selection:text-black">
+
+    <!-- Background Ambient Elements -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="glow-orb w-[500px] h-[500px] bg-primary/20 -top-20 -left-20 animate-pulse-glow"></div>
+        <div class="glow-orb w-[600px] h-[600px] bg-agri-green/10 top-1/2 -right-40 animate-pulse-glow" style="animation-delay: 2s;"></div>
+        <div class="glow-orb w-[400px] h-[400px] bg-primary/15 bottom-10 left-1/3 animate-pulse-glow" style="animation-delay: 4s;"></div>
+        <!-- Grid Pattern Overlay -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#8796910a_1px,transparent_1px),linear-gradient(to_bottom,#8796910a_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300" id="navbar">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between glass-nav rounded-b-2xl">
+            <!-- Brand Logo -->
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-primary/20 border border-primary/40 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-black transition-all duration-300 shadow-lg shadow-primary/10">
+                    <i class="fa-solid fa-wheat-awn text-xl"></i>
+                </div>
+                <span class="font-heading font-bold text-xl tracking-wider text-white">
+                    JOY<span class="text-primary">ANTO</span>
+                </span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#hero" class="text-gray-300 hover:text-primary transition-colors flex items-center gap-1.5"><i class="fa-solid fa-house text-xs"></i> Home</a>
+                <a href="#about" class="text-gray-300 hover:text-primary transition-colors flex items-center gap-1.5"><i class="fa-solid fa-user-astronaut text-xs"></i> About</a>
+                <a href="#education" class="text-gray-300 hover:text-primary transition-colors flex items-center gap-1.5"><i class="fa-solid fa-graduation-cap text-xs"></i> Education</a>
+                <a href="#experience" class="text-gray-300 hover:text-primary transition-colors flex items-center gap-1.5"><i class="fa-solid fa-briefcase text-xs"></i> Experience</a>
+                <a href="#projects" class="text-gray-300 hover:text-primary transition-colors flex items-center gap-1.5"><i class="fa-solid fa-diagram-project text-xs"></i> Projects</a>
+                <a href="#skills" class="text-gray-300 hover:text-primary transition-colors flex items-center gap-1.5"><i class="fa-solid fa-microchip text-xs"></i> Skills</a>
+                <a href="#contact" class="text-gray-300 hover:text-primary transition-colors flex items-center gap-1.5"><i class="fa-solid fa-paper-plane text-xs"></i> Contact</a>
+            </div>
+
+            <!-- Header Action Button -->
+            <div class="hidden md:flex items-center gap-4">
+                <a href="#contact" class="relative group px-5 py-2.5 rounded-xl font-semibold text-xs tracking-wider uppercase overflow-hidden border border-primary/50 text-white transition-all duration-300 hover:border-primary">
+                    <span class="absolute inset-0 bg-gradient-to-r from-primary/30 to-agri-green/30 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></span>
+                    <span class="relative z-10 flex items-center gap-2">
+                        Get In Touch <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </span>
+                </a>
+            </div>
+
+            <!-- Mobile Hamburger Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-white p-2 rounded-lg focus:outline-none" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars-staggered text-2xl"></i>
+            </button>
+        </nav>
+
+        <!-- Mobile Navigation Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden glass-panel border-t border-primary/20 px-6 py-6 space-y-4 mx-4 mt-2 rounded-2xl shadow-2xl transition-all">
+            <a href="#hero" class="mobile-link block text-gray-200 hover:text-primary py-2 text-base font-medium flex items-center gap-3"><i class="fa-solid fa-house text-primary"></i> Home</a>
+            <a href="#about" class="mobile-link block text-gray-200 hover:text-primary py-2 text-base font-medium flex items-center gap-3"><i class="fa-solid fa-user-astronaut text-primary"></i> About Me</a>
+            <a href="#education" class="mobile-link block text-gray-200 hover:text-primary py-2 text-base font-medium flex items-center gap-3"><i class="fa-solid fa-graduation-cap text-primary"></i> Education Journey</a>
+            <a href="#experience" class="mobile-link block text-gray-200 hover:text-primary py-2 text-base font-medium flex items-center gap-3"><i class="fa-solid fa-briefcase text-primary"></i> Internship & Experience</a>
+            <a href="#projects" class="mobile-link block text-gray-200 hover:text-primary py-2 text-base font-medium flex items-center gap-3"><i class="fa-solid fa-diagram-project text-primary"></i> Innovation Projects</a>
+            <a href="#skills" class="mobile-link block text-gray-200 hover:text-primary py-2 text-base font-medium flex items-center gap-3"><i class="fa-solid fa-microchip text-primary"></i> Engineering Skills</a>
+            <a href="#contact" class="mobile-link block text-gray-200 hover:text-primary py-2 text-base font-medium flex items-center gap-3"><i class="fa-solid fa-paper-plane text-primary"></i> Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen pt-32 pb-20 flex items-center justify-center overflow-hidden z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Left Intro Column -->
+                <div class="lg:col-span-7 space-y-8 text-center lg:text-left reveal">
+                    <!-- Status Badge -->
+                    <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full glass-panel border border-primary/30 shadow-inner">
+                        <span class="w-2.5 h-2.5 rounded-full bg-agri-green animate-ping"></span>
+                        <span class="text-xs sm:text-sm font-medium tracking-wide text-gray-300">
+                            Available for AgTech & Innovation Projects
+                        </span>
+                    </div>
+
+                    <!-- Main Heading & Name -->
+                    <div class="space-y-3">
+                        <p class="text-primary font-mono text-sm sm:text-base tracking-widest uppercase">Hello & Welcome, I am</p>
+                        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-heading font-extrabold tracking-tight text-white leading-none">
+                            <span id="data-name" class="gradient-text">Joyanto Kumar Roy</span>
+                        </h1>
+                        <!-- Typing Subtitle -->
+                        <div class="text-xl sm:text-2xl lg:text-3xl font-semibold text-gray-300 h-10 flex items-center justify-center lg:justify-start">
+                            <span class="text-gray-400 mr-2">I am an</span>
+                            <span id="typing-text" class="text-primary typing-cursor font-heading"></span>
+                        </div>
+                    </div>
+
+                    <!-- Short Engineering Pitch Bio -->
+                    <p id="data-hero-bio" class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
+                        Agricultural Engineering student specializing in Farm Structure and Environmental Engineering, passionate about designing sustainable farm structures, improving agricultural infrastructure, managing environmental challenges, and using modern technology to create practical solutions for agriculture.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#projects" class="px-8 py-4 rounded-xl bg-gradient-to-r from-primary to-primary-dark text-black font-bold text-sm tracking-wide uppercase transition-all duration-300 hover:shadow-lg hover:shadow-primary/25 hover:scale-105 flex items-center gap-3">
+                            <i class="fa-solid fa-cubes-stacked text-base"></i> View My Projects
+                        </a>
+                        <a href="#contact" class="px-8 py-4 rounded-xl glass-panel text-white font-semibold text-sm tracking-wide uppercase hover:bg-white/10 border border-primary/40 transition-all duration-300 hover:scale-105 flex items-center gap-3">
+                            <i class="fa-solid fa-paper-plane text-primary"></i> Let's Connect
+                        </a>
+                    </div>
+
+                    <!-- Quick Social & Contact Icons -->
+                    <div class="pt-6 border-t border-white/10 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-gray-400">
+                        <span class="text-xs uppercase tracking-widest text-gray-500 font-mono">Connect With Me:</span>
+                        <div class="flex items-center gap-4">
+                            <a id="data-email-link" href="#" class="w-10 h-10 rounded-lg glass-panel flex items-center justify-center text-gray-300 hover:text-primary hover:border-primary transition-all duration-300" title="Send Email">
+                                <i class="fa-solid fa-envelope"></i>
+                            </a>
+                            <a id="data-phone-link" href="#" class="w-10 h-10 rounded-lg glass-panel flex items-center justify-center text-gray-300 hover:text-primary hover:border-primary transition-all duration-300" title="Call Me">
+                                <i class="fa-solid fa-phone"></i>
+                            </a>
+                            <a href="https://github.com" target="_blank" class="w-10 h-10 rounded-lg glass-panel flex items-center justify-center text-gray-300 hover:text-primary hover:border-primary transition-all duration-300" title="GitHub Profile">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                            <a href="https://linkedin.com" target="_blank" class="w-10 h-10 rounded-lg glass-panel flex items-center justify-center text-gray-300 hover:text-primary hover:border-primary transition-all duration-300" title="LinkedIn Profile">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Avatar Column -->
+                <div class="lg:col-span-5 flex justify-center reveal">
+                    <div class="relative w-72 sm:w-80 lg:w-96 group">
+                        <!-- Glowing backdrop ring -->
+                        <div class="absolute -inset-1 bg-gradient-to-r from-primary via-agri-green to-primary rounded-3xl blur-xl opacity-40 group-hover:opacity-75 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
+                        
+                        <!-- Main Card -->
+                        <div class="relative rounded-3xl p-3 glass-card overflow-hidden">
+                            <div class="relative w-full h-[380px] sm:h-[440px] rounded-2xl overflow-hidden border border-primary/30">
+                                <img id="data-profile-img" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEixXaqFWhPFodms2lTEyweDkTlH3n1lmL75WBG-q367mNm9RBjI3UleKgE4hnPrAEkgu7TGh4MWdp-LnLigQubNBffqxKDxe0_Drrzp8i8Wl23kiaZt9TIxCRBuSHNx-8lGU0UVwh0X6Q4up5AxkGAwmQgPueoGJwRpNowYYZGDc6roVXKx0BkE53kL98w/s320/Portfolio%20picture%20%202026-12-24%20at%209.57.48%20PM.jpeg" alt="Joyanto Kumar Roy" onerror="this.onerror=null; this.src='https://blogger.googleusercontent.com/img/a/AVvXsEh3lMQObQnwSHU8-VbkxEq53erS6j8FjQs7sbClcASh2QXLjC8BBW0Di4kdn3LAysLwcAUVshvd59qG6AxFwLgWYaO609QEyraQrlomBo-VuivDaTsFyL9APb8Ialqc0QcvUnmIojbolfvTZvxP8efQ3cJH97rZC5neq699jcAOY3GanGHZvRmM38JJv6s=w259-h320';" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-darkbg via-transparent to-transparent opacity-80"></div>
+                            </div>
+
+                            <!-- Floating Tech Badge Overlay -->
+                            <div class="absolute bottom-6 left-6 right-6 p-4 rounded-xl glass-panel border border-primary/30 flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center text-primary text-2xl">
+                                    <i class="fa-solid fa-compass-drafting"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold text-sm">Farm Structure & Environmental Eng.</h4>
+                                    <p class="text-xs text-gray-400">Agricultural Infrastructure & Waste Management</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 relative z-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Title Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4 reveal">
+                <span class="text-primary font-mono text-sm tracking-widest uppercase">/ About Me</span>
+                <h2 class="text-3xl sm:text-5xl font-heading font-extrabold text-white">
+                    Pioneering Sustainable <span class="gradient-text">AgTech Solutions</span>
+                </h2>
+                <p class="text-gray-400 text-base">Integrating modern engineering principles with agricultural sciences to overcome food security and automation challenges.</p>
+            </div>
+
+            <!-- About Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Bio Cards -->
+                <div class="lg:col-span-7 space-y-6 reveal">
+                    <div class="glass-card p-8 rounded-2xl space-y-4 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-2xl pointer-events-none"></div>
+                        <h3 class="text-2xl font-bold text-white flex items-center gap-3">
+                            <i class="fa-solid fa-compass-drafting text-primary"></i> Engineering Vision
+                        </h3>
+                        <p id="data-about-text" class="text-gray-300 leading-relaxed font-light">
+                            <!-- Populated dynamically -->
+                        </p>
+                    </div>
+
+                    <!-- Core Strengths Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="glass-card p-5 rounded-xl flex items-start gap-4">
+                            <div class="p-3 rounded-lg bg-primary/10 text-primary text-xl"><i class="fa-solid fa-droplet"></i></div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Smart Hydraulics</h4>
+                                <p class="text-xs text-gray-400 mt-1">Automated drip & micro-irrigation management.</p>
+                            </div>
+                        </div>
+                        <div class="glass-card p-5 rounded-xl flex items-start gap-4">
+                            <div class="p-3 rounded-lg bg-primary/10 text-primary text-xl"><i class="fa-solid fa-gears"></i></div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Agri Machinery</h4>
+                                <p class="text-xs text-gray-400 mt-1">CAD modeling & modern farm implement design.</p>
+                            </div>
+                        </div>
+                        <div class="glass-card p-5 rounded-xl flex items-start gap-4">
+                            <div class="p-3 rounded-lg bg-primary/10 text-primary text-xl"><i class="fa-solid fa-satellite text-agri-green"></i></div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">GIS & Precision Ag</h4>
+                                <p class="text-xs text-gray-400 mt-1">Field mapping, sensor networks & spatial analytics.</p>
+                            </div>
+                        </div>
+                        <div class="glass-card p-5 rounded-xl flex items-start gap-4">
+                            <div class="p-3 rounded-lg bg-primary/10 text-primary text-xl"><i class="fa-solid fa-leaf"></i></div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Post-Harvest Tech</h4>
+                                <p class="text-xs text-gray-400 mt-1">Solar drying, grain storage & quality optimization.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Counter Column -->
+                <div class="lg:col-span-5 grid grid-cols-2 gap-6 reveal">
+                    <div class="glass-card p-6 rounded-2xl text-center space-y-2 border-b-2 border-b-primary">
+                        <div class="text-4xl font-heading font-extrabold text-white">4.0<span class="text-primary text-2xl">+</span></div>
+                        <div class="text-xs text-gray-400 uppercase tracking-wider font-mono">Academic Year</div>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl text-center space-y-2 border-b-2 border-b-agri-green">
+                        <div class="text-4xl font-heading font-extrabold text-white">12<span class="text-agri-green text-2xl">+</span></div>
+                        <div class="text-xs text-gray-400 uppercase tracking-wider font-mono">AgTech Projects</div>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl text-center space-y-2 border-b-2 border-b-agri-green">
+                        <div class="text-4xl font-heading font-extrabold text-white">98<span class="text-agri-green text-2xl">%</span></div>
+                        <div class="text-xs text-gray-400 uppercase tracking-wider font-mono">Precision Accuracy</div>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl text-center space-y-2 border-b-2 border-b-primary">
+                        <div class="text-4xl font-heading font-extrabold text-white">100<span class="text-primary text-2xl">%</span></div>
+                        <div class="text-xs text-gray-400 uppercase tracking-wider font-mono">Dedication</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Education Journey Section -->
+    <section id="education" class="py-24 relative z-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4 reveal">
+                <span class="text-primary font-mono text-sm tracking-widest uppercase">/ Academic Background</span>
+                <h2 class="text-3xl sm:text-5xl font-heading font-extrabold text-white">
+                    My Education <span class="gradient-text">Journey</span>
+                </h2>
+                <p class="text-gray-400 text-base">A strong academic foundation spanning engineering excellence, analytical science, and foundational learning.</p>
+            </div>
+
+            <!-- Education Timeline Cards Container -->
+            <div id="education-container" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Education Cards will be dynamically injected here from JavaScript -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Experience & Internships Section -->
+    <section id="experience" class="py-24 relative z-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4 reveal">
+                <span class="text-primary font-mono text-sm tracking-widest uppercase">/ Professional Background</span>
+                <h2 class="text-3xl sm:text-5xl font-heading font-extrabold text-white">
+                    Internship & <span class="gradient-text">Experience</span>
+                </h2>
+                <p class="text-gray-400 text-base">Practical operational management, team leadership, and organization skills gained through industry internships.</p>
+            </div>
+
+            <div id="experience-container" class="max-w-4xl mx-auto space-y-6">
+                <!-- Dynamic Experience Cards -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 relative z-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4 reveal">
+                <span class="text-primary font-mono text-sm tracking-widest uppercase">/ Portfolio Highlights</span>
+                <h2 class="text-3xl sm:text-5xl font-heading font-extrabold text-white">
+                    Featured <span class="gradient-text">AgTech Projects</span>
+                </h2>
+                <p class="text-gray-400 text-base">Hover over any project image frame to scroll through the full system architecture and mockup.</p>
+            </div>
+
+            <!-- Projects Grid -->
+            <div id="projects-container" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Projects will be rendered dynamically -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 relative z-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4 reveal">
+                <span class="text-primary font-mono text-sm tracking-widest uppercase">/ Engineering Toolkit</span>
+                <h2 class="text-3xl sm:text-5xl font-heading font-extrabold text-white">
+                    Skills & <span class="gradient-text">Technical Expertise</span>
+                </h2>
+                <p class="text-gray-400 text-base">Comprehensive software, engineering design, and modern agricultural technology proficiencies.</p>
+            </div>
+
+            <div id="skills-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Skills dynamically loaded -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact & Map Section -->
+    <section id="contact" class="py-24 relative z-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4 reveal">
+                <span class="text-primary font-mono text-sm tracking-widest uppercase">/ Get In Touch</span>
+                <h2 class="text-3xl sm:text-5xl font-heading font-extrabold text-white">
+                    Let's Connect & <span class="gradient-text">Collaborate</span>
+                </h2>
+                <p class="text-gray-400 text-base">Interested in Agricultural Engineering innovations, research, or potential opportunities? Reach out anytime!</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- Contact Info Card & Form -->
+                <div class="lg:col-span-5 space-y-6 reveal">
+                    <div class="glass-card p-8 rounded-2xl space-y-6">
+                        <h3 class="text-2xl font-bold text-white">Contact Details</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4 p-4 rounded-xl glass-panel border border-primary/20">
+                                <div class="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-user"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-gray-400 uppercase font-mono">Full Name</span>
+                                    <p id="data-contact-name" class="text-white font-semibold">Joyanto Kumar Roy</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-4 p-4 rounded-xl glass-panel border border-primary/20">
+                                <div class="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div class="overflow-hidden">
+                                    <span class="text-xs text-gray-400 uppercase font-mono">Email Address</span>
+                                    <p id="data-contact-email" class="text-white font-semibold truncate">joyantomed24@gmail.com</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-4 p-4 rounded-xl glass-panel border border-primary/20">
+                                <div class="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-gray-400 uppercase font-mono">Phone Number</span>
+                                    <p id="data-contact-phone" class="text-white font-semibold">01328614771</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-4 p-4 rounded-xl glass-panel border border-primary/20">
+                                <div class="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-gray-400 uppercase font-mono">Location</span>
+                                    <p class="text-white font-semibold">Mymensingh, Bangladesh</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Message Form -->
+                <div class="lg:col-span-7 reveal">
+                    <form id="contact-form" class="glass-card p-8 rounded-2xl space-y-6">
+                        <h3 class="text-2xl font-bold text-white">Send Me A Message</h3>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-mono uppercase text-gray-400 mb-2">Your Name</label>
+                                <input type="text" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl glass-panel border border-primary/20 text-white placeholder-gray-500 focus:outline-none focus:border-primary transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-mono uppercase text-gray-400 mb-2">Your Email</label>
+                                <input type="email" required placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl glass-panel border border-primary/20 text-white placeholder-gray-500 focus:outline-none focus:border-primary transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-mono uppercase text-gray-400 mb-2">Subject</label>
+                            <input type="text" required placeholder="Project Inquiry / Internship" class="w-full px-4 py-3 rounded-xl glass-panel border border-primary/20 text-white placeholder-gray-500 focus:outline-none focus:border-primary transition-all">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-mono uppercase text-gray-400 mb-2">Message</label>
+                            <textarea rows="4" required placeholder="Write your message here..." class="w-full px-4 py-3 rounded-xl glass-panel border border-primary/20 text-white placeholder-gray-500 focus:outline-none focus:border-primary transition-all resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-primary to-primary-dark text-black font-bold text-sm tracking-wide uppercase transition-all duration-300 hover:shadow-lg hover:shadow-primary/30 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i> Send Message Now
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- Styled Google Map Section -->
+            <div class="mt-16 reveal">
+                <div class="glass-card p-3 rounded-2xl overflow-hidden border border-primary/30">
+                    <div class="w-full h-80 rounded-xl overflow-hidden relative">
+                        <iframe 
+                            class="w-full h-full filter grayscale contrast-125 invert-[0.9] opacity-80"
+                            src="https://maps.google.com/maps?q=Bangladesh%20Agricultural%20University,%20Mymensingh&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                        <div class="absolute bottom-4 left-4 glass-panel px-4 py-2 rounded-xl border border-primary/40 text-xs text-white font-mono flex items-center gap-2">
+                            <i class="fa-solid fa-map-pin text-primary animate-bounce"></i> Bangladesh Agricultural University, Mymensingh
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 relative z-10 border-t border-white/10 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
+                    <i class="fa-solid fa-wheat-awn"></i>
+                </div>
+                <span class="font-heading font-bold text-lg text-white">Joyanto Kumar Roy</span>
+            </div>
+
+            <p class="text-xs text-gray-500 text-center">
+                © 2026 Joyanto Kumar Roy. All Rights Reserved. Designed with modern AgTech UI/UX standards.
+            </p>
+
+            <a href="#hero" class="w-10 h-10 rounded-xl glass-panel flex items-center justify-center text-primary hover:bg-primary hover:text-black transition-all" title="Back to Top">
+                <i class="fa-solid fa-arrow-up"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Custom Glass Toast Modal -->
+    <div id="toast" class="fixed bottom-8 right-8 z-50 transform translate-y-32 opacity-0 transition-all duration-500 glass-panel border border-primary/50 text-white px-6 py-4 rounded-xl shadow-2xl flex items-center gap-4 pointer-events-none">
+        <i class="fa-solid fa-circle-check text-agri-green text-xl"></i>
+        <div>
+            <h5 class="font-bold text-sm" id="toast-title">Message Sent!</h5>
+            <p class="text-xs text-gray-300" id="toast-desc">Thank you for reaching out. I will get back to you soon.</p>
+        </div>
+    </div>
+
+    <script>
+        /*
+         * Centralized Dynamic Data Object
+         * You can easily update all personal information, images, projects, and contacts here!
+         */
+        const PORTFOLIO_DATA = {
+            personal: {
+                name: "Joyanto Kumar Roy",
+                titleRoles: [
+                    "Agricultural Engineer Student",
+                    "Operations Management Intern",
+                    "Smart AgTech Developer",
+                    "IoT Irrigation Innovator",
+                    "Precision Farming Specialist"
+                ],
+                email: "joyantomed24@gmail.com",
+                phone: "01328614771",
+                location: "Mymensingh, Bangladesh",
+                profileImage: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEixXaqFWhPFodms2lTEyweDkTlH3n1lmL75WBG-q367mNm9RBjI3UleKgE4hnPrAEkgu7TGh4MWdp-LnLigQubNBffqxKDxe0_Drrzp8i8Wl23kiaZt9TIxCRBuSHNx-8lGU0UVwh0X6Q4up5AxkGAwmQgPueoGJwRpNowYYZGDc6roVXKx0BkE53kL98w/s320/Portfolio%20picture%20%202026-12-24%20at%209.57.48%20PM.jpeg",
+                heroBio: "Agricultural Engineering student specializing in Farm Structure and Environmental Engineering, passionate about designing sustainable farm structures, improving agricultural infrastructure, managing environmental challenges, and using modern technology to create practical solutions for agriculture.",
+                aboutText: "I am an Agricultural Engineering student specializing in Farm Structure and Environmental Engineering (FSEE). I am interested in using engineering and modern technology to solve real problems in agriculture. My interests include farm structure design, agricultural infrastructure, environmental management, waste management, and sustainable farming solutions. I enjoy learning through practical projects and exploring how simple engineering ideas can make farming more efficient and sustainable."
+            },
+            
+            education: [
+                {
+                    institution: "University",
+                    degree: "B.Sc. in Agricultural Engineering",
+                    period: "Undergraduate (Present)",
+                    image: "https://blogger.googleusercontent.com/img/a/AVvXsEhpe3lB6yHNnKKFFDYGSxPPGH2gZGgEpO6c9pFC2k2XVcOQL1reDmfJ5aELo5W6vIyOZ8NBK0ygLI1McGyhq2u-k_UsOLgHEiod9CNgi_iyH4XNL94kZ-XtSvQnSAig_Xvp2AWZX46_LjzAOEGbGZBYxrfsWoNBEmeHcWi3qlHhoj0ggLNmthTkIlHKxmU",
+                    description: "Focusing on Farm Power & Machinery, Irrigation Engineering, Soil Dynamics, and Automated Post-Harvest Systems.",
+                    badge: "Higher Education"
+                },
+                {
+                    institution: "Higher Secondary College",
+                    degree: "Higher Secondary Certificate (HSC)",
+                    period: "Science Stream",
+                    image: "https://blogger.googleusercontent.com/img/a/AVvXsEhxcojYnngqdsxvJmbeZ0tjOr0gZBZOyYSMe5a7G7NaETSEqWB8rlq2YF_d7jEw4cqaZP-EV07XpwOLHzv9fhPsSgWmt1DF4q_hsoBCWb-pDIB9FJCPQ1GNOHu2eqvbsVyRsmMBZyAolMYEExR8IRHj1G0AWzjS__ypS4cwZkKKok4daC1WeyqO3NHUHz4",
+                    description: "Completed with distinction in Physics, Chemistry, Higher Mathematics, and Biology.",
+                    badge: "College"
+                },
+                {
+                    institution: "High School",
+                    degree: "Secondary School Certificate (SSC)",
+                    period: "Science Stream",
+                    image: "https://blogger.googleusercontent.com/img/a/AVvXsEhwmysV-VU1F_mQO6zUYg5-cnZsWMcY0bP1XyBDGmro8AEt9rxJbVgoGHI4EqDH0Hi-OOTAodQx0GoSNjLZ8fT-faIzqXcntaonU9F5ZG8h9PEOA3QLNc_wITiQjZJ0OgwDtPIckrrNzBDWyV9SrjM_ULK0NJE4GFCs3GpByF30DkQzf1zkupxSW1yB7yc",
+                    description: "Built strong foundations in basic sciences, mathematics, and logical reasoning.",
+                    badge: "School"
+                }
+            ],
+
+            experience: [
+                {
+                    role: "Executive Member",
+                    organization: "BAUCC (Bangladesh Agricultural University Career Club)",
+                    period: "Since 9 November 2026 - Present",
+                    badge: "Active Role",
+                    description: "Contributing to club leadership, event coordination, career development workshops, and empowering students at Bangladesh Agricultural University with professional and leadership skills.",
+                    skills: ["Leadership", "Event Coordination", "Team Management", "Public Relations", "Networking"]
+                },
+                {
+                    role: "Operations Management Intern",
+                    organization: "YSSE (Youth School For Social Entrepreneurs)",
+                    period: "Internship Program",
+                    badge: "Internship Completed",
+                    certificateLink: "https://go.fliplink.me/view/33425159-DB0C-45B6-BEF7-00DABA0D2284",
+                    description: "Successfully completed the internship program at YSSE, focusing on operations planning, workflow optimization, strategic coordination, and supporting youth-led social entrepreneurship initiatives.",
+                    skills: ["Operations Management", "Process Optimization", "Event & Workflow Logistics", "Team Coordination", "Strategic Planning"]
+                }
+            ],
+
+            projects: [
+                {
+                    title: "CAD-designed Smart Poultry House",
+                    category: "Agri-Structures & Environmental Automation",
+                    image: "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?q=80&w=800&auto=format&fit=crop",
+                    description: "Precision CAD-engineered poultry house featuring automated microclimate controls, misting cooling, automated exhaust ventilation, and mobile monitoring.",
+                    tags: [
+                        "Temperature sensor",
+                        "Humidity sensor",
+                        "Arduino/ESP32",
+                        "Exhaust fan",
+                        "Automatic ventilation",
+                        "Solar panel",
+                        "Water/misting system",
+                        "LCD/mobile monitoring"
+                    ],
+                    liveLink: "#",
+                    githubLink: "#"
+                }
+            ],
+
+            skills: [
+                {
+                    category: "Farm Structure & CAD",
+                    items: [
+                        "Farm Structure Design",
+                        "Agricultural Building Design",
+                        "Structural Analysis",
+                        "AutoCAD & 2D/3D Design",
+                        "Land Surveying",
+                        "Farmstead Planning"
+                    ],
+                    icon: "fa-compass-drafting"
+                },
+                {
+                    category: "Environmental & Waste Eng.",
+                    items: [
+                        "Environmental Engineering",
+                        "Waste Management",
+                        "Wastewater Management",
+                        "Water Quality Assessment",
+                        "Biogas & Renewable Energy Systems",
+                        "Sustainable Agricultural Technology"
+                    ],
+                    icon: "fa-recycle"
+                },
+                {
+                    category: "Infrastructure & Water Systems",
+                    items: [
+                        "Agricultural Infrastructure Planning",
+                        "Construction Materials & Methods",
+                        "Drainage & Water Management"
+                    ],
+                    icon: "fa-faucet-drip"
+                },
+                {
+                    category: "Software & Data Analytics",
+                    items: [
+                        "HTML",
+                        "CSS",
+                        "JavaScript",
+                        "C",
+                        "GIS (Geographic Information Systems)",
+                        "Data Collection & Analysis"
+                    ],
+                    icon: "fa-code"
+                }
+            ]
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Populate Personal Data
+            const p = PORTFOLIO_DATA.personal;
+            document.getElementById('data-name').innerText = p.name;
+            document.getElementById('data-contact-name').innerText = p.name;
+            document.getElementById('data-contact-email').innerText = p.email;
+            document.getElementById('data-contact-phone').innerText = p.phone;
+            document.getElementById('data-hero-bio').innerText = p.heroBio;
+            document.getElementById('data-about-text').innerText = p.aboutText;
+            document.getElementById('data-profile-img').src = p.profileImage;
+
+            // Link Hrefs
+            document.getElementById('data-email-link').href = `mailto:${p.email}`;
+            document.getElementById('data-phone-link').href = `tel:${p.phone}`;
+
+            // 2. Typing Effect Logic
+            let roleIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            const typingSpeed = 100;
+            const eraseSpeed = 50;
+            const delayNext = 2000;
+            const typingEl = document.getElementById('typing-text');
+
+            function typeEffect() {
+                const currentRole = p.titleRoles[roleIndex];
+
+                if (isDeleting) {
+                    typingEl.textContent = currentRole.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    typingEl.textContent = currentRole.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                if (!isDeleting && charIndex === currentRole.length) {
+                    isDeleting = true;
+                    setTimeout(typeEffect, delayNext);
+                    return;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    roleIndex = (roleIndex + 1) % p.titleRoles.length;
+                }
+
+                setTimeout(typeEffect, isDeleting ? eraseSpeed : typingSpeed);
+            }
+            typeEffect();
+
+            // 3. Populate Education Section
+            const eduContainer = document.getElementById('education-container');
+            eduContainer.innerHTML = PORTFOLIO_DATA.education.map(item => `
+                <div class="glass-card p-6 rounded-2xl space-y-4 reveal group hover:-translate-y-2 transition-all duration-300">
+                    <div class="relative h-48 rounded-xl overflow-hidden border border-primary/20">
+                        <img src="${item.image}" alt="${item.institution}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkbg via-transparent to-transparent"></div>
+                        <span class="absolute top-3 right-3 glass-panel px-3 py-1 rounded-full text-xs font-mono text-primary border border-primary/30">
+                            ${item.badge}
+                        </span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-primary font-mono">${item.period}</span>
+                        <h3 class="text-xl font-bold text-white mt-1">${item.degree}</h3>
+                        <p class="text-sm font-semibold text-gray-300">${item.institution}</p>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed font-light">${item.description}</p>
+                </div>
+            `).join('');
+
+            // 3b. Populate Experience Section
+            const expContainer = document.getElementById('experience-container');
+            if (expContainer && PORTFOLIO_DATA.experience) {
+                expContainer.innerHTML = PORTFOLIO_DATA.experience.map(exp => `
+                    <div class="glass-card p-8 rounded-2xl space-y-4 reveal border-l-4 border-l-primary hover:-translate-y-1 transition-all duration-300">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-mono text-primary uppercase tracking-wider">${exp.period}</span>
+                                <h3 class="text-2xl font-bold text-white mt-1">${exp.role}</h3>
+                                <p class="text-base font-semibold text-gray-300 flex items-center gap-2 mt-1">
+                                    <i class="fa-solid fa-briefcase text-primary"></i> ${exp.organization}
+                                </p>
+                            </div>
+                            <span class="px-4 py-1.5 rounded-full bg-primary/20 text-primary text-xs font-mono border border-primary/30 w-fit">
+                                ${exp.badge || 'Completed'}
+                            </span>
+                        </div>
+                        <p class="text-sm text-gray-300 leading-relaxed font-light">${exp.description}</p>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            ${exp.skills.map(s => `
+                                <span class="px-3 py-1 rounded-lg glass-panel text-xs text-gray-300 border border-primary/20">
+                                    <i class="fa-solid fa-check text-primary text-[10px] mr-1.5"></i>${s}
+                                </span>
+                            `).join('')}
+                        </div>
+                        ${exp.certificateLink ? `
+                            <div class="pt-3">
+                                <a href="${exp.certificateLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary/15 border border-primary/40 text-primary hover:bg-primary hover:text-black text-xs font-semibold transition-all duration-300">
+                                    <i class="fa-solid fa-certificate"></i> View Certificate <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                            </div>
+                        ` : ''}
+                    </div>
+                `).join('');
+            }
+
+            // 4. Populate Projects Section (With Hover Image Scroll)
+            const projContainer = document.getElementById('projects-container');
+            projContainer.innerHTML = PORTFOLIO_DATA.projects.map(proj => `
+                <div class="glass-card p-6 rounded-2xl space-y-6 project-card reveal hover:-translate-y-1 transition-all duration-300">
+                    <!-- Project Image Frame with Hover Scroll Effect -->
+                    <div class="project-img-frame border border-primary/20 shadow-2xl">
+                        <img src="${proj.image}" alt="${proj.title}" loading="lazy">
+                        <div class="absolute bottom-2 right-2 glass-panel px-3 py-1 rounded-md text-[10px] text-gray-300 font-mono pointer-events-none">
+                            <i class="fa-solid fa-arrows-up-down text-primary"></i> Hover to scroll image
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono text-primary uppercase tracking-wider">${proj.category}</span>
+                            <div class="flex gap-2">
+                                <a href="${proj.liveLink}" class="w-8 h-8 rounded-lg glass-panel flex items-center justify-center text-gray-300 hover:text-primary transition-colors" title="Live Preview">
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </a>
+                                <a href="${proj.githubLink}" class="w-8 h-8 rounded-lg glass-panel flex items-center justify-center text-gray-300 hover:text-primary transition-colors" title="GitHub Code">
+                                    <i class="fa-brands fa-github text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-white hover:text-primary transition-colors">${proj.title}</h3>
+                        <p class="text-sm text-gray-400 font-light leading-relaxed">${proj.description}</p>
+
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            ${proj.tags.map(tag => `
+                                <span class="px-2.5 py-1 rounded-md bg-primary/10 text-primary-light text-xs font-mono border border-primary/20">
+                                    #${tag}
+                                </span>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // 5. Populate Skills Section
+            const skillsContainer = document.getElementById('skills-container');
+            skillsContainer.innerHTML = PORTFOLIO_DATA.skills.map(skill => `
+                <div class="glass-card p-6 rounded-2xl space-y-4 reveal">
+                    <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center text-xl">
+                        <i class="fa-solid ${skill.icon}"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">${skill.category}</h3>
+                    <ul class="space-y-2">
+                        ${skill.items.map(i => `
+                            <li class="text-xs text-gray-300 flex items-center gap-2">
+                                <i class="fa-solid fa-check text-primary text-[10px]"></i> ${i}
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `).join('');
+
+            // 6. Scroll Reveal Animation Logic
+            const reveals = document.querySelectorAll('.reveal');
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                reveals.forEach(el => {
+                    const elementTop = el.getBoundingClientRect().top;
+                    const elementVisible = 100;
+                    if (elementTop < windowHeight - elementVisible) {
+                        el.classList.add('active');
+                    }
+                });
+            };
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll(); // Trigger on load
+
+            // Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Form Submit Simulation
+            const contactForm = document.getElementById('contact-form');
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                showToast("Message Sent!", "Thank you Joyanto for receiving this inquiry.");
+                contactForm.reset();
+            });
+
+            function showToast(title, message) {
+                const toast = document.getElementById('toast');
+                document.getElementById('toast-title').innerText = title;
+                document.getElementById('toast-desc').innerText = message;
+                toast.classList.remove('translate-y-32', 'opacity-0', 'pointer-events-none');
+                setTimeout(() => {
+                    toast.classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
+                }, 4000);
+            }
+        });
+    </script>
+</body>
+</html>
